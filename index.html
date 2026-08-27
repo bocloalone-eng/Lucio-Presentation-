@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucio | My Story</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Inter,sans-serif;
+    background:#050510;
+    color:white;
+}
+
+body{
+    background:
+      radial-gradient(circle at 20% 20%,rgba(0,229,255,.12),transparent 30%),
+      radial-gradient(circle at 80% 70%,rgba(168,85,247,.14),transparent 30%),
+      #050510;
+}
+
+/* PARTICLES */
+
+#particles{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+}
+
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.6;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+    20%{opacity:.7;}
+    80%{opacity:.7;}
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+/* TOP BAR */
+
+.top{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    background:rgba(5,5,16,.45);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-family:Orbitron,sans-serif;
+    font-weight:900;
+    letter-spacing:2px;
+    font-size:20px;
+}
+
+.logo span{
+    color:#00e5ff;
+    text-shadow:0 0 15px #00e5ff;
+}
+
+.counter{
+    color:#aaa;
+    font-size:13px;
+}
+
+/* SLIDES */
+
+.slider{
+    position:relative;
+    z-index:2;
+    width:100%;
+    height:100%;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:100px 8% 90px;
+    opacity:0;
+    visibility:hidden;
+    transform:scale(.96) translateX(50px);
+    transition:
+        opacity .7s ease,
+        transform .7s cubic-bezier(.2,.8,.2,1),
+        visibility .7s;
+}
+
+.slide.active{
+    opacity:1;
+    visibility:visible;
+    transform:scale(1) translateX(0);
+}
+
+.content{
+    width:min(1000px,100%);
+    text-align:center;
+}
+
+/* TYPO */
+
+.kicker{
+    display:inline-block;
+    color:#00e5ff;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+
+h1{
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(38px,8vw,90px);
+    line-height:1;
+    margin-bottom:22px;
+    letter-spacing:-2px;
+}
+
+h2{
+    font-family:Orbitron,sans-serif;
+    font-size:clamp(30px,5vw,58px);
+    margin-bottom:22px;
+}
+
+p{
+    max-width:750px;
+    margin:0 auto 20px;
+    color:#b8b8c8;
+    font-size:clamp(15px,2vw,19px);
+    line-height:1.7;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#00e5ff,#7c3aed,#ff2bd6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    background-size:200%;
+    animation:gradient 5s linear infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0%}
+    100%{background-position:200%}
+}
+
+/* BUTTON */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:14px 22px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:14px;
+    color:white;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    border-color:#00e5ff;
+    box-shadow:0 0 25px rgba(0,229,255,.25);
+}
+
+/* GLASS CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:30px;
+}
+
+.card{
+    padding:25px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;
+    background:rgba(255,255,255,.045);
+    backdrop-filter:blur(16px);
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:rgba(0,229,255,.45);
+    box-shadow:0 0 35px rgba(0,229,255,.12);
+}
+
+.icon{
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.card p{
+    font-size:14px;
+    margin:0;
+}
+
+/* PROFILE */
+
+.profile{
+    width:150px;
+    height:150px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:65px;
+    background:
+      linear-gradient(#090914,#090914) padding-box,
+      linear-gradient(135deg,#00e5ff,#7c3aed,#ff2bd6) border-box;
+    border:3px solid transparent;
+    box-shadow:
+      0 0 30px rgba(0,229,255,.25),
+      0 0 70px rgba(124,58,237,.18);
+    animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.05)}
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:30px;
+}
+
+.stat{
+    padding:22px;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.stat strong{
+    display:block;
+    font-family:Orbitron;
+    font-size:30px;
+    color:#00e5ff;
+    margin-bottom:5px;
+}
+
+.stat span{
+    color:#aaa;
+    font-size:12px;
+}
+
+/* SKILLS */
+
+.skill{
+    max-width:650px;
+    margin:18px auto;
+    text-align:left;
+}
+
+.skill-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.bar{
+    width:100%;
+    height:8px;
+    background:#151525;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar span{
+    display:block;
+    height:100%;
+    width:0;
+    border-radius:20px;
+    background:linear-gradient(90deg,#00e5ff,#7c3aed,#ff2bd6);
+    box-shadow:0 0 15px rgba(0,229,255,.5);
+    transition:width 1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+/* CODE */
+
+.code{
+    max-width:650px;
+    margin:25px auto;
+    padding:22px;
+    text-align:left;
+    border-radius:20px;
+    background:#080812;
+    border:1px solid rgba(0,229,255,.18);
+    box-shadow:0 0 35px rgba(0,229,255,.08);
+    font-family:monospace;
+    color:#9ef7ff;
+    overflow:auto;
+}
+
+.keyword{color:#ff7de9}
+.string{color:#a8ff9e}
+.function{color:#70a7ff}
+
+/* TIMELINE */
+
+.timeline{
+    max-width:750px;
+    margin:30px auto;
+    text-align:left;
+}
+
+.event{
+    display:flex;
+    gap:18px;
+    margin:18px 0;
+}
+
+.dot{
+    min-width:14px;
+    height:14px;
+    margin-top:5px;
+    border-radius:50%;
+    background:#00e5ff;
+    box-shadow:0 0 18px #00e5ff;
+}
+
+/* QUOTE */
+
+.quote{
+    font-family:Orbitron;
+    font-size:clamp(22px,4vw,40px);
+    line-height:1.4;
+    max-width:850px;
+    margin:30px auto;
+}
+
+/* NAVIGATION */
+
+.nav{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:30;
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.nav button{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(10,10,20,.7);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    backdrop-filter:blur(15px);
+    transition:.3s;
+}
+
+.nav button:hover{
+    border-color:#00e5ff;
+    box-shadow:0 0 20px rgba(0,229,255,.3);
+}
+
+.dots{
+    display:flex;
+    gap:5px;
+    padding:7px 10px;
+    border-radius:30px;
+    background:rgba(10,10,20,.7);
+    backdrop-filter:blur(15px);
+}
+
+.dotnav{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#555;
+    transition:.3s;
+}
+
+.dotnav.active{
+    width:20px;
+    border-radius:10px;
+    background:#00e5ff;
+    box-shadow:0 0 10px #00e5ff;
+}
+
+/* PROGRESS */
+
+.progress{
+    position:fixed;
+    bottom:0;
+    left:0;
+    height:3px;
+    width:0;
+    z-index:50;
+    background:linear-gradient(90deg,#00e5ff,#7c3aed,#ff2bd6);
+    box-shadow:0 0 15px #00e5ff;
+    transition:width .5s;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+    .top{
+        height:60px;
+        padding:0 15px;
+    }
+
+    .logo{
+        font-size:15px;
+    }
+
+    .slide{
+        padding:80px 18px 95px;
+        overflow-y:auto;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+        gap:10px;
+    }
+
+    .card{
+        padding:17px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stat{
+        padding:15px;
+    }
+
+    .stat strong{
+        font-size:24px;
+    }
+
+    .profile{
+        width:110px;
+        height:110px;
+        font-size:45px;
+    }
+
+    .nav{
+        bottom:15px;
+    }
+
+    .nav button{
+        width:42px;
+        height:42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header class="top">
+    <div class="logo">LU<span>CIO</span></div>
+    <div class="counter">
+        <span id="current">01</span> / 20
+    </div>
+</header>
+
+<main class="slider">
+
+<!-- 01 -->
+
+<section class="slide active">
+<div class="content">
+
+<div class="profile">👨‍💻</div>
+
+<div class="kicker">PERSONAL PRESENTATION</div>
+
+<h1 class="gradient">LUCIO</h1>
+
+<p>
+Welcome to my world.
+A story about a student,
+a gamer and a future coder.
+</p>
+
+<button class="btn" onclick="nextSlide()">
+START EXPERIENCE ⚡
+</button>
+
+</div>
+</section>
+
+<!-- 02 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">01 — INTRODUCTION</div>
+
+<h2>Salut, je suis <span class="gradient">Lucio</span>.</h2>
+
+<p>
+J'ai 16 ans et je suis encore étudiant.
+Je suis quelqu'un qui aime apprendre,
+découvrir de nouvelles choses et progresser.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">🎓</div>
+<h3>Étudiant</h3>
+<p>Je poursuis mes études et je construis mon avenir.</p>
+</div>
+
+<div class="card">
+<div class="icon">🎮</div>
+<h3>Gamer</h3>
+<p>Le gaming fait partie de mes passions.</p>
+</div>
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Future Coder</h3>
+<p>Je commence à apprendre la programmation.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 03 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">02 — PROFILE</div>
+
+<h2>My <span class="gradient">Identity</span></h2>
+
+<div class="stats">
+
+<div class="stat">
+<strong>16</strong>
+<span>ANS</span>
+</div>
+
+<div class="stat">
+<strong>01</strong>
+<span>STUDENT</span>
+</div>
+
+<div class="stat">
+<strong>🎮</strong>
+<span>GAMER</span>
+</div>
+
+<div class="stat">
+<strong>🐍</strong>
+<span>PYTHON</span>
+</div>
+
+</div>
+
+<p style="margin-top:30px">
+Je suis encore au début de mon parcours,
+mais chaque étape compte.
+</p>
+
+</div>
+</section>
+
+<!-- 04 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">03 — PERSONALITY</div>
+
+<h2>Ma <span class="gradient">personnalité</span></h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">🔥</div>
+<h3>Motivé</h3>
+<p>Quand quelque chose m'intéresse, j'aime aller jusqu'au bout.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>Curieux</h3>
+<p>J'aime comprendre comment les choses fonctionnent.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚀</div>
+<h3>Ambitieux</h3>
+<p>Je veux continuer à progresser et créer mon propre chemin.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 05 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">04 — GAMING</div>
+
+<h2>🎮 <span class="gradient">GAMER MODE</span></h2>
+
+<p>
+Le gaming est l'une de mes grandes passions.
+J'aime la compétition, la stratégie,
+les défis et surtout progresser.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">🎯</div>
+<h3>Focus</h3>
+<p>Rester concentré et chercher la meilleure décision.</p>
+</div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Reflex</h3>
+<p>Réagir rapidement dans les situations difficiles.</p>
+</div>
+
+<div class="card">
+<div class="icon">🏆</div>
+<h3>Challenge</h3>
+<p>Toujours essayer de faire mieux qu'avant.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 06 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">05 — GAMING MINDSET</div>
+
+<h2>GAME <span class="gradient">MINDSET</span></h2>
+
+<div class="quote">
+"Une défaite n'est pas la fin.
+C'est une information pour devenir meilleur."
+</div>
+
+<p>
+Dans le gaming comme dans la vie,
+on apprend en essayant,
+en faisant des erreurs et en recommençant.
+</p>
+
+</div>
+</section>
+
+<!-- 07 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">06 — STUDENT LIFE</div>
+
+<h2>📚 <span class="gradient">Étudiant</span></h2>
+
+<p>
+Je suis encore étudiant.
+Les études représentent une partie importante
+de mon parcours et de mon futur.
+</p>
+
+<div class="timeline">
+
+<div class="event">
+<div class="dot"></div>
+<div>
+<strong>📖 Apprendre</strong>
+<p>Acquérir de nouvelles connaissances.</p>
+</div>
+</div>
+
+<div class="event">
+<div class="dot"></div>
+<div>
+<strong>🧠 Comprendre</strong>
+<p>Ne pas seulement mémoriser, mais comprendre.</p>
+</div>
+</div>
+
+<div class="event">
+<div class="dot"></div>
+<div>
+<strong>🚀 Évoluer</strong>
+<p>Utiliser ce que j'apprends pour avancer.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 08 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">07 — TECHNOLOGY</div>
+
+<h2>Pourquoi la <span class="gradient">technologie</span> ?</h2>
+
+<p>
+La technologie permet de transformer une idée
+en quelque chose de réel.
+C'est exactement ce qui m'intéresse.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Code</h3>
+<p>Créer avec des lignes de code.</p>
+</div>
+
+<div class="card">
+<div class="icon">🤖</div>
+<h3>AI</h3>
+<p>Découvrir l'intelligence artificielle.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>Web</h3>
+<p>Créer des sites et des expériences digitales.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 09 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">08 — CODING</div>
+
+<h2>💻 Je découvre le <span class="gradient">Coding</span></h2>
+
+<p>
+Je commence à apprendre la programmation.
+Je suis encore débutant,
+mais chaque ligne de code est une nouvelle expérience.
+</p>
+
+<div class="code">
+<span class="keyword">print</span>
+<span style="color:white">(</span>
+<span class="string">"Salut, je suis Lucio !"</span>
+<span style="color:white">)</span>
+</div>
+
+</div>
+</section>
+
+<!-- 10 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">09 — PYTHON</div>
+
+<h2>🐍 <span class="gradient">PYTHON</span></h2>
+
+<p>
+Python est l'un des premiers langages
+que je commence à apprendre.
+Il permet de créer beaucoup de choses :
+automatisation, web, data, IA et plus encore.
+</p>
+
+<div class="code">
+<span class="keyword">name</span> =
+<span class="string">"Lucio"</span><br><br>
+
+<span class="keyword">print</span>(
+<span class="string">"Hello "</span> +
+name
+)
+</div>
+
+</div>
+</section>
+
+<!-- 11 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">10 — SKILLS</div>
+
+<h2>Mes <span class="gradient">skills</span></h2>
+
+<div class="skill">
+<div class="skill-top">
+<span>Gaming 🎮</span>
+<span>85%</span>
+</div>
+<div class="bar"><span data-width="85%"></span></div>
+</div>
+
+<div class="skill">
+<div class="skill-top">
+<span>Curiosité 🧠</span>
+<span>90%</span>
+</div>
+<div class="bar"><span data-width="90%"></span></div>
+</div>
+
+<div class="skill">
+<div class="skill-top">
+<span>Python 🐍</span>
+<span>25%</span>
+</div>
+<div class="bar"><span data-width="25%"></span></div>
+</div>
+
+<div class="skill">
+<div class="skill-top">
+<span>Motivation 🔥</span>
+<span>100%</span>
+</div>
+<div class="bar"><span data-width="100%"></span></div>
+</div>
+
+</div>
+</section>
+
+<!-- 12 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">11 — MY GOALS</div>
+
+<h2>🎯 Mes <span class="gradient">objectifs</span></h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📚</div>
+<h3>Études</h3>
+<p>Continuer à progresser dans mes études.</p>
+</div>
+
+<div class="card">
+<div class="icon">🐍</div>
+<h3>Python</h3>
+<p>Maîtriser progressivement Python.</p>
+</div>
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Coding</h3>
+<p>Créer mes propres projets.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 13 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">12 — DREAMS</div>
+
+<h2>🌌 Mes <span class="gradient">rêves</span></h2>
+
+<p>
+Je veux apprendre suffisamment pour pouvoir
+transformer mes idées en projets réels.
+</p>
+
+<div class="quote">
+IDEA → CODE → CREATE → IMPROVE → WIN
+</div>
+
+</div>
+</section>
+
+<!-- 14 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">13 — FUTURE</div>
+
+<h2>🚀 Mon <span class="gradient">futur</span></h2>
+
+<div class="timeline">
+
+<div class="event">
+<div class="dot"></div>
+<div>
+<strong>2026</strong>
+<p>Débuter sérieusement le coding.</p>
+</div>
+</div>
+
+<div class="event">
+<div class="dot"></div>
+<div>
+<strong>Next Level</strong>
+<p>Créer mes premiers vrais projets.</p>
+</div>
+</div>
+
+<div class="event">
+<div class="dot"></div>
+<div>
+<strong>Future</strong>
+<p>Devenir beaucoup plus compétent en technologie.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 15 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">14 — LEARNING</div>
+
+<h2>🧠 <span class="gradient">Learn</span> everyday</h2>
+
+<p>
+Je sais que je ne peux pas tout apprendre en un jour.
+C'est pourquoi je préfère avancer étape par étape.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">1️⃣</div>
+<h3>Learn</h3>
+<p>Apprendre quelque chose de nouveau.</p>
+</div>
+
+<div class="card">
+<div class="icon">2️⃣</div>
+<h3>Practice</h3>
+<p>Pratiquer avec des exercices.</p>
+</div>
+
+<div class="card">
+<div class="icon">3️⃣</div>
+<h3>Create</h3>
+<p>Construire un projet.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 16 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">15 — MOTIVATION</div>
+
+<h2>🔥 <span class="gradient">Never Give Up</span></h2>
+
+<div class="quote">
+"Petit progrès chaque jour
+= grande différence avec le temps."
+</div>
+
+<p>
+Même quand quelque chose semble difficile,
+je peux continuer à apprendre.
+</p>
+
+</div>
+</section>
+
+<!-- 17 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">16 — MY WORLD</div>
+
+<h2>🌍 My <span class="gradient">World</span></h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">🎮</div>
+<h3>Gaming</h3>
+<p>Passion et compétition.</p>
+</div>
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Technology</h3>
+<p>Découverte et création.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚀</div>
+<h3>Future</h3>
+<p>Rêves et ambition.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 18 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">17 — MESSAGE</div>
+
+<h2>✨ Mon <span class="gradient">message</span></h2>
+
+<div class="quote">
+"Il n'est jamais trop tôt
+pour commencer à construire son futur."
+</div>
+
+<p>
+À 16 ans, je suis encore au début.
+Mais le début est déjà une partie de l'histoire.
+</p>
+
+</div>
+</section>
+
+<!-- 19 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="kicker">18 — FINAL COUNTDOWN</div>
+
+<h2>⚡ Ready for the <span class="gradient">next level?</span></h2>
+
+<p>
+16 ans.
+Étudiant.
+Gamer.
+Débutant en coding.
+Mais surtout...
+quelqu'un qui veut progresser.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<strong>16</strong>
+<span>AGE</span>
+</div>
+
+<div class="stat">
+<strong>🎮</strong>
+<span>GAMER</span>
+</div>
+
+<div class="stat">
+<strong>🐍</strong>
+<span>PYTHON</span>
+</div>
+
+<div class="stat">
+<strong>∞</strong>
+<span>DREAMS</span>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- 20 -->
+
+<section class="slide">
+<div class="content">
+
+<div class="profile">🔥</div>
+
+<div class="kicker">19 — THE END</div>
+
+<h1 class="gradient">THANK YOU</h1>
+
+<p>
+Merci d'avoir regardé ma présentation.
+</p>
+
+<div class="quote">
+LUCIO<br>
+16 • STUDENT • GAMER • FUTURE CODER
+</div>
+
+<button class="btn" onclick="goToSlide(0)">
+↻ RESTART
+</button>
+
+</div>
+</section>
+
+</main>
+
+<!-- NAV -->
+
+<div class="nav">
+
+<button onclick="prevSlide()">‹</button>
+
+<div class="dots" id="dots"></div>
+
+<button onclick="nextSlide()">›</button>
+
+</div>
+
+<div class="progress" id="progress"></div>
+
+<script>
+
+/* =========================
+   PARTICLES
+========================= */
+
+const particleBox = document.getElementById("particles");
+
+for(let i=0;i<70;i++){
+
+    const p=document.createElement("div");
+
+    p.className="particle";
+
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(5+Math.random()*12)+"s";
+    p.style.animationDelay=(Math.random()*10)+"s";
+
+    particleBox.appendChild(p);
+}
+
+
+/* =========================
+   SLIDES
+========================= */
+
+const slides=document.querySelectorAll(".slide");
+
+let current=0;
+
+const dots=document.getElementById("dots");
+
+slides.forEach((_,i)=>{
+
+    const d=document.createElement("div");
+
+    d.className="dotnav";
+
+    if(i===0) d.classList.add("active");
+
+    d.onclick=()=>goToSlide(i);
+
+    dots.appendChild(d);
+});
+
+const dotElements=document.querySelectorAll(".dotnav");
+
+function update(){
+
+    slides.forEach((slide,i)=>{
+        slide.classList.toggle("active",i===current);
+    });
+
+    dotElements.forEach((dot,i)=>{
+        dot.classList.toggle("active",i===current);
+    });
+
+    document.getElementById("current").textContent=
+        String(current+1).padStart(2,"0");
+
+    document.getElementById("progress").style.width=
+        ((current+1)/slides.length*100)+"%";
+
+    animateBars();
+}
+
+function nextSlide(){
+
+    current++;
+
+    if(current>=slides.length){
+        current=0;
+    }
+
+    update();
+}
+
+function prevSlide(){
+
+    current--;
+
+    if(current<0){
+        current=slides.length-1;
+    }
+
+    update();
+}
+
+function goToSlide(index){
+
+    current=index;
+
+    update();
+}
+
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener("keydown",e=>{
+
+    if(e.key==="ArrowRight" || e.key===" "){
+        nextSlide();
+    }
+
+    if(e.key==="ArrowLeft"){
+        prevSlide();
+    }
+
+});
+
+
+/* =========================
+   SWIPE MOBILE
+========================= */
+
+let touchStartX=0;
+
+document.addEventListener("touchstart",e=>{
+    touchStartX=e.changedTouches[0].screenX;
+});
+
+document.addEventListener("touchend",e=>{
+
+    const endX=e.changedTouches[0].screenX;
+
+    if(endX-touchStartX>60){
+        prevSlide();
+    }
+
+    if(touchStartX-endX>60){
+        nextSlide();
+    }
+
+});
+
+
+/* =========================
+   SKILL ANIMATION
+========================= */
+
+function animateBars(){
+
+    document.querySelectorAll(".slide.active .bar span")
+    .forEach(bar=>{
+
+        const width=bar.dataset.width;
+
+        bar.style.width="0%";
+
+        setTimeout(()=>{
+            bar.style.width=width;
+        },150);
+
+    });
+
+}
+
+
+/* =========================
+   AUTO PARTICLE RANDOMNESS
+========================= */
+
+setInterval(()=>{
+
+    const p=document.createElement("div");
+
+    p.className="particle";
+
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(6+Math.random()*10)+"s";
+
+    particleBox.appendChild(p);
+
+    setTimeout(()=>{
+        p.remove();
+    },17000);
+
+},800);
+
+
+/* =========================
+   INIT
+========================= */
+
+update();
+
+</script>
+
+</body>
+</html>
